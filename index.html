@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fora do Ciclo | Planejador de Evolução Inteligente</title>
+    <!-- Tailwind CSS para estilização moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para ícones minimalistas -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-emerald-600 rounded-lg text-white">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl tracking-tight">FORA DO CICLO</h1>
+                    <p class="text-xs text-slate-400">Sistema de Evolução Pessoal e Profissional</p>
+                </div>
+            </div>
+            <div class="text-center sm:text-right">
+                <span class="text-emerald-400 font-semibold text-sm sm:text-base italic">"Pare de andar em círculos. Comece a evoluir."</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- COLUNA ESQUERDA: Diagnóstico Dinâmico (4 Cols) -->
+        <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col gap-6">
+            <div class="flex items-center gap-2 border-b border-slate-800 pb-4">
+                <i data-lucide="activity" class="text-emerald-500 w-5 h-5"></i>
+                <h2 class="font-bold text-lg">Diagnóstico Inicial</h2>
+            </div>
+
+            <form id="diagnostic-form" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-slate-400 mb-1 font-medium">Idade e Profissão</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="number" id="diag-age" value="28" class="col-span-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500 text-center" placeholder="Idade">
+                        <input type="text" id="diag-profession" value="Analista de Suporte" class="col-span-2 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500" placeholder="Sua profissão">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1 font-medium">Renda Atual (R$)</label>
+                        <input type="number" id="diag-income" value="2000" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1 font-medium font-medium">Meta de Renda (R$)</label>
+                        <input type="number" id="diag-target-income" value="8000" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1 font-medium">Tempo Diário (horas)</label>
+                        <input type="number" id="diag-hours" value="2" min="1" max="16" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1 font-medium">Perfil Comportamental</label>
+                        <select id="diag-profile" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+                            <option value="planejador">Planejador</option>
+                            <option value="executor" selected>Executor</option>
+                            <option value="analista">Analista</option>
+                            <option value="comunicador">Comunicador</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1 font-medium">Nível de Disciplina Autodeclarado (1 a 10)</label>
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="diag-discipline" min="1" max="10" value="6" class="w-full accent-emerald-500">
+                        <span id="discipline-val" class="font-bold text-emerald-400 bg-emerald-950 px-2 py-1 rounded">6</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1 font-medium">Principais Limitações</label>
+                    <input type="text" id="diag-limitations" value="Falta de foco após o trabalho, orçamento restrito para cursos." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <button type="button" id="btn-recalculate" class="w-full bg-emerald-600 hover:bg-emerald-500 transition-colors text-white font-semibold py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 mt-2 shadow-lg shadow-emerald-900/20">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    Recalcular Planejamento
+                </button>
+            </form>
+        </section>
+
+        <!-- COLUNA CENTRAL: Rota GPS, Simulador e Metas (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- GPS de Evolução -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="text-emerald-500 w-5 h-5"></i>
+                        <h2 class="font-bold text-lg">GPS de Evolução</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded-full font-medium" id="gps-status-badge">Etapa 1 ativa</span>
+                </div>
+
+                <!-- Visual Timeline Map -->
+                <div class="flex items-center justify-between relative py-6 px-2 mb-6">
+                    <!-- Progress track background -->
+                    <div class="absolute left-0 right-0 h-1 bg-slate-800 top-1/2 -translate-y-1/2 z-0"></div>
+                    <!-- Active progress line -->
+                    <div id="gps-track" class="absolute left-0 h-1 bg-emerald-500 top-1/2 -translate-y-1/2 z-0 transition-all duration-500" style="width: 20%;"></div>
+
+                    <!-- Steps -->
+                    <button onclick="selectStage(1)" id="step-1" class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-emerald-500 text-slate-950 font-bold text-xs transition-all ring-4 ring-slate-900">1</button>
+                    <button onclick="selectStage(2)" id="step-2" class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 font-bold text-xs transition-all ring-4 ring-slate-900">2</button>
+                    <button onclick="selectStage(3)" id="step-3" class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 font-bold text-xs transition-all ring-4 ring-slate-900">3</button>
+                    <button onclick="selectStage(4)" id="step-4" class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 font-bold text-xs transition-all ring-4 ring-slate-900">4</button>
+                    <button onclick="selectStage(5)" id="step-5" class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 font-bold text-xs transition-all ring-4 ring-slate-900">5</button>
+                </div>
+
+                <!-- Detalhes do Estágio Selecionado -->
+                <div id="stage-card" class="bg-slate-950 border border-slate-800/80 rounded-xl p-4 transition-all">
+                    <h3 class="font-bold text-emerald-400 flex items-center gap-2 mb-2 text-sm uppercase tracking-wide">
+                        <span id="stage-title-num">Etapa 1</span>: <span id="stage-title">Aquisição de Habilidades</span>
+                    </h3>
+                    <p id="stage-desc" class="text-xs text-slate-400 mb-3">Foco exclusivo no domínio de competências básicas e eliminação de gaps conceituais primários.</p>
+                    <div class="grid grid-cols-2 gap-2 text-xs border-t border-slate-800/60 pt-3">
+                        <div>
+                            <span class="block text-slate-500 font-medium">Dificuldade</span>
+                            <span id="stage-difficulty" class="text-slate-300 font-semibold">Média</span>
+                        </div>
+                        <div>
+                            <span class="block text-slate-500 font-medium">Prazo Estimado</span>
+                            <span id="stage-duration" class="text-slate-300 font-semibold">3 meses</span>
+                        </div>
+                        <div class="col-span-2 mt-2">
+                            <span class="block text-slate-500 font-medium mb-1">Indicador de Progresso (KPI)</span>
+                            <span id="stage-kpi" class="text-emerald-400 font-semibold bg-emerald-950/30 px-2 py-1 rounded inline-block">Certificados técnicos e 3 microprojetos funcionais finalizados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador de Futuro Dinâmico -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-2 border-b border-slate-800 pb-4 mb-4">
+                    <i data-lucide="line-chart" class="text-emerald-500 w-5 h-5"></i>
+                    <h2 class="font-bold text-lg">Simulador de Futuro</h2>
+                </div>
+                
+                <p class="text-xs text-slate-400 mb-4">Ajuste o seu nível projetado de constância semanal para verificar o impacto no cronograma total do objetivo.</p>
+                
+                <div class="mb-5">
+                    <div class="flex justify-between items-center text-xs mb-1">
+                        <span class="text-slate-400 font-medium">Ritmo de Execução Semanal</span>
+                        <span id="execution-rate-text" class="text-emerald-400 font-bold text-sm">80% (Consistente)</span>
+                    </div>
+                    <input type="range" id="execution-rate-slider" min="10" max="100" value="80" step="10" class="w-full accent-emerald-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80">
+                        <span class="text-[10px] text-slate-500 block uppercase font-bold">Cenário com Ritmo Atual</span>
+                        <span id="current-scenario-text" class="text-amber-500 font-bold text-lg block">18 meses</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Estimativa de tempo realista para atingir a meta.</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80">
+                        <span class="text-[10px] text-slate-500 block uppercase font-bold">Projeção Máxima (100% de Ritmo)</span>
+                        <span id="ideal-scenario-text" class="text-emerald-400 font-bold text-lg block">12 a 14 meses</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Com zero quebras de consistência na rotina.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Próximos Passos & Decomposição -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-square" class="text-emerald-500 w-5 h-5"></i>
+                        <h2 class="font-bold text-lg">Plano de Ação de Hoje</h2>
+                    </div>
+                    <span class="text-xs text-slate-400">Micro-etapas</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3 p-2 bg-slate-950/50 rounded-lg border border-slate-800/40">
+                        <input type="checkbox" id="task1" class="mt-1 accent-emerald-500 rounded border-slate-700 bg-slate-900">
+                        <label for="task1" class="text-xs text-slate-300">
+                            <strong>Estudo Focado (45 min):</strong> Praticar lógica com foco no desenvolvimento de frameworks do nicho escolhido.
+                        </label>
+                    </div>
+                    <div class="flex items-start gap-3 p-2 bg-slate-950/50 rounded-lg border border-slate-800/40">
+                        <input type="checkbox" id="task2" class="mt-1 accent-emerald-500 rounded border-slate-700 bg-slate-900">
+                        <label for="task2" class="text-xs text-slate-300">
+                            <strong>Portfólio Prático (30 min):</strong> Documentar o progresso técnico em repositório público ou portfólio.
+                        </label>
+                    </div>
+                    <div class="flex items-start gap-3 p-2 bg-slate-950/50 rounded-lg border border-slate-800/40">
+                        <input type="checkbox" id="task3" class="mt-1 accent-emerald-500 rounded border-slate-700 bg-slate-900">
+                        <label for="task3" class="text-xs text-slate-300">
+                            <strong>Leitura Estratégica (15 min):</strong> Absorver 1 capítulo do livro de produtividade estruturada definido na lista pessoal.
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUNA DIREITA: Mentoria por Voz e Crescimento Pessoal/Profissional (3 Cols) -->
+        <section class="lg:col-span-3 flex flex-col gap-6">
+            
+            <!-- Mentoria por Voz -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+                <div class="flex items-center gap-2 border-b border-slate-800 pb-4">
+                    <i data-lucide="mic" class="text-emerald-500 w-5 h-5"></i>
+                    <h2 class="font-bold text-lg">Mentoria por Voz</h2>
+                </div>
+                
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col items-center justify-center text-center gap-3">
+                    <div class="relative">
+                        <div id="voice-ping" class="absolute inset-0 bg-emerald-500 rounded-full opacity-0 animate-ping"></div>
+                        <button id="btn-voice-mic" class="relative bg-slate-900 hover:bg-slate-800 text-emerald-500 hover:text-emerald-400 p-4 rounded-full border border-slate-800 transition-all shadow-md">
+                            <i data-lucide="mic" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div>
+                        <span id="voice-status" class="text-xs font-semibold text-slate-400 block">Status: Ocioso</span>
+                        <p class="text-[10px] text-slate-500 mt-1">Toque para simular seu check-in diário com o assistente.</p>
+                    </div>
+                </div>
+
+                <div id="voice-transcript-card" class="bg-slate-950/50 border border-slate-800 rounded-xl p-3 hidden">
+                    <span class="text-[10px] text-slate-500 block font-bold uppercase mb-1">Feedback do Mentor</span>
+                    <p id="voice-transcript-text" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Matriz de Desenvolvimento -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-2 border-b border-slate-800 pb-4 mb-4">
+                    <i data-lucide="shield-check" class="text-emerald-500 w-5 h-5"></i>
+                    <h2 class="font-bold text-lg">Matriz de Habilidades</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-400 block mb-2">🚀 Profissional</span>
+                        <ul class="text-[11px] space-y-2 text-slate-300">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
+                                Posicionamento Digital (Otimizar perfil)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
+                                Técnicas de Negociação Salarial
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-600 shrink-0"></i>
+                                Networking de transição de carreira
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-400 block mb-2">🧠 Comportamental</span>
+                        <ul class="text-[11px] space-y-2 text-slate-300">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
+                                Gestão do tempo (Técnica Pomodoro)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-600 shrink-0"></i>
+                                Rotina de Sono & Higiene Mental
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-600 shrink-0"></i>
+                                Tratamento da Procrastinação Crônica
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950/50 py-4 text-center text-xs text-slate-500 mt-auto">
+        <p>© 2026 Fora do Ciclo. Protótipo Interativo do Módulo de Planejamento.</p>
+    </footer>
+
+    <!-- JavaScript Interativo -->
+    <script>
+        // Inicializar ícones do Lucide
+        lucide.createIcons();
+
+        // Dados estáticos dos estágios para simulação do GPS
+        const stagesData = {
+            1: {
+                title: "Aquisição de Habilidades",
+                desc: "Foco exclusivo no domínio de competências básicas e eliminação de lacunas conceituais e práticas.",
+                difficulty: "Baixa a Média",
+                kpi: "Certificados técnicos e 3 microprojetos funcionais finalizados."
+            },
+            2: {
+                title: "Desenvolvimento de Experiência",
+                desc: "Fase voltada à construção de portfólio real, aplicações práticas e testes sem risco comercial.",
+                difficulty: "Média",
+                kpi: "Dois projetos publicados e repositórios organizados para avaliação."
+            },
+            3: {
+                title: "Primeiras Oportunidades",
+                desc: "Prospecção direcionada e posicionamento. Início de atividades profissionais como freelancer ou cargos de base.",
+                difficulty: "Alta",
+                kpi: "Mapeamento ativo de 20 clientes ou propostas de vagas corporativas enviadas por semana."
+            },
+            4: {
+                title: "Escala de Resultados",
+                desc: "Otimização de rotinas, processos de entrega e incremento gradativo no valor cobrado por hora.",
+                difficulty: "Média-Alta",
+                kpi: "Primeiro faturamento recorrente sólido estruturado."
+            },
+            5: {
+                title: "Consolidação da Nova Renda",
+                desc: "Garantia de consistência financeira e profissional, reduzindo a oscilação de faturamento.",
+                difficulty: "Média",
+                kpi: "Sustentabilidade financeira mantida por mais de 3 meses no patamar estipulado."
+            }
+        };
+
+        // Estado Global da Aplicação Local
+        let selectedStageId = 1;
+        
+        // Elementos DOM
+        const diagAge = document.getElementById('diag-age');
+        const diagProfession = document.getElementById('diag-profession');
+        const diagIncome = document.getElementById('diag-income');
+        const diagTargetIncome = document.getElementById('diag-target-income');
+        const diagHours = document.getElementById('diag-hours');
+        const diagDiscipline = document.getElementById('diag-discipline');
+        const disciplineVal = document.getElementById('discipline-val');
+        const btnRecalculate = document.getElementById('btn-recalculate');
+        
+        const gpsTrack = document.getElementById('gps-track');
+        const gpsStatusBadge = document.getElementById('gps-status-badge');
+        
+        const stageTitleNum = document.getElementById('stage-title-num');
+        const stageTitle = document.getElementById('stage-title');
+        const stageDesc = document.getElementById('stage-desc');
+        const stageDifficulty = document.getElementById('stage-difficulty');
+        const stageDuration = document.getElementById('stage-duration');
+        const stageKpi = document.getElementById('stage-kpi');
+
+        const execRateSlider = document.getElementById('execution-rate-slider');
+        const execRateText = document.getElementById('execution-rate-text');
+        const currentScenarioText = document.getElementById('current-scenario-text');
+        const idealScenarioText = document.getElementById('ideal-scenario-text');
+
+        const btnVoiceMic = document.getElementById('btn-voice-mic');
+        const voicePing = document.getElementById('voice-ping');
+        const voiceStatus = document.getElementById('voice-status');
+        const voiceTranscriptCard = document.getElementById('voice-transcript-card');
+        const voiceTranscriptText = document.getElementById('voice-transcript-text');
+
+        // Listener do slider de disciplina
+        diagDiscipline.addEventListener('input', (e) => {
+            disciplineVal.textContent = e.target.value;
+        });
+
+        // Função de cálculo de tempo lógico e cenários
+        function calculateEvolutonModel() {
+            const age = parseInt(diagAge.value) || 25;
+            const currentInc = parseFloat(diagIncome.value) || 1000;
+            const targetInc = parseFloat(diagTargetIncome.value) || 5000;
+            const dailyHours = parseFloat(diagHours.value) || 2;
+            const discipline = parseInt(diagDiscipline.value) || 5;
+            
+            // Lógica matemática simples e realista de progressão
+            const incomeGap = Math.max(0, targetInc - currentInc);
+            const weeklyHours = dailyHours * 5; // Considera 5 dias úteis
+            
+            // Fator de complexidade baseado na diferença de renda e horas disponíveis
+            let baseMonths = (incomeGap / 400) * (15 / (weeklyHours + 1)) * (10 / (discipline + 1));
+            baseMonths = Math.max(6, Math.min(60, baseMonths)); // Limita entre 6 a 60 meses
+
+            // Atualiza os cenários baseados no slider de constância
+            const execRate = parseInt(execRateSlider.value);
+            
+            // Tempo adaptado ao ritmo do slider
+            const dynamicMonths = Math.round(baseMonths * (80 / execRate));
+            currentScenarioText.textContent = `${dynamicMonths} meses`;
+            
+            const minIdeal = Math.round(baseMonths * 0.75);
+            const maxIdeal = Math.round(baseMonths * 0.95);
+            idealScenarioText.textContent = `${minIdeal} a ${maxIdeal} meses`;
+
+            // Calcular o tempo sugerido para a etapa atual selecionada
+            updateStageDurationDisplay(baseMonths);
+        }
+
+        // Listener do Slider de Ritmo de Execução
+        execRateSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            let label = "Moderado";
+            if (val <= 30) label = "Crítico";
+            else if (val <= 60) label = "Instável";
+            else if (val <= 80) label = "Consistente";
+            else label = "Acelerado";
+            
+            execRateText.textContent = `${val}% (${label})`;
+            calculateEvolutonModel();
+        });
+
+        // Botão de Recálculo
+        btnRecalculate.addEventListener('click', () => {
+            calculateEvolutonModel();
+            
+            // Efeito visual rápido de atualização
+            btnRecalculate.classList.add('scale-95');
+            setTimeout(() => btnRecalculate.classList.remove('scale-95'), 150);
+        });
+
+        // Atualizar prazos estimados das etapas
+        function updateStageDurationDisplay(baseMonthsTotal) {
+            // Distribuição de tempo ponderada para as 5 etapas
+            const weights = [0.20, 0.25, 0.25, 0.15, 0.15];
+            const currentWeight = weights[selectedStageId - 1];
+            const stageMonths = Math.max(1, Math.round(baseMonthsTotal * currentWeight));
+            
+            stageDuration.textContent = `${stageMonths} meses`;
+        }
+
+        // Seleção de etapas do GPS
+        window.selectStage = function(stageId) {
+            selectedStageId = stageId;
+            
+            // Atualizar classes dos botões das etapas
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`step-${i}`);
+                if (i < stageId) {
+                    btn.className = "relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-emerald-950 text-emerald-400 border border-emerald-500/50 font-bold text-xs transition-all ring-4 ring-slate-900";
+                } else if (i === stageId) {
+                    btn.className = "relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-emerald-500 text-slate-950 font-bold text-xs transition-all ring-4 ring-slate-900";
+                } else {
+                    btn.className = "relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 font-bold text-xs transition-all ring-4 ring-slate-900";
+                }
+            }
+
+            // Mover a barra de progresso (0% a 100%)
+            const progressPercent = ((stageId - 1) / 4) * 100;
+            gpsTrack.style.width = `${progressPercent}%`;
+
+            // Atualizar status badge
+            gpsStatusBadge.textContent = `Etapa ${stageId} selecionada`;
+
+            // Atualizar card de detalhes
+            const data = stagesData[stageId];
+            stageTitleNum.textContent = `Etapa ${stageId}`;
+            stageTitle.textContent = data.title;
+            stageDesc.textContent = data.desc;
+            stageDifficulty.textContent = data.difficulty;
+            stageKpi.textContent = data.kpi;
+
+            calculateEvolutonModel();
+        };
+
+        // Simulação do sistema de mentoria por voz (Simulador interativo)
+        let voiceStep = 0;
+        const voiceResponses = [
+            "Olá! Analisei sua última semana de estudos. Você executou apenas 40% das tarefas. O que aconteceu na quinta e sexta-feira para desviar você do planejado?",
+            "Entendo perfeitamente o cansaço. Contudo, percebi um padrão: a queda de energia sempre ocorre após as 20h. Que tal remanejarmos metade do estudo para 30 minutos logo antes de sair de casa pela manhã?",
+            "Excelente escolha! Alteração registrada. Seu novo plano para amanhã já contempla essa janela matinal de foco. Mantenha a constância e nos falamos à noite."
+        ];
+
+        btnVoiceMic.addEventListener('click', () => {
+            // Ativa animação
+            voicePing.classList.remove('opacity-0');
+            voiceStatus.textContent = "Status: Ouvindo...";
+            btnVoiceMic.classList.add('bg-emerald-950/20');
+
+            setTimeout(() => {
+                // Para animação
+                voicePing.classList.add('opacity-0');
+                btnVoiceMic.classList.remove('bg-emerald-950/20');
+                voiceStatus.textContent = "Status: Respondendo...";
+
+                setTimeout(() => {
+                    voiceStatus.textContent = "Status: Ocioso";
+                    voiceTranscriptCard.classList.remove('hidden');
+                    
+                    // Mostra resposta simulada atual
+                    voiceTranscriptText.textContent = voiceResponses[voiceStep];
+                    
+                    // Ciclar respostas de simulação
+                    voiceStep = (voiceStep + 1) % voiceResponses.length;
+                }, 1000);
+
+            }, 2000);
+        });
+
+        // Inicializar com os valores default carregados
+        calculateEvolutonModel();
+    </script>
+</body>
+</html>
